@@ -1,0 +1,18 @@
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { StoreProvider } from './context/StoreContext'
+import { Layout } from './components/Layout'
+import RouteGuard from './components/RouteGuard'
+import Home from './pages/Home'
+import ProductsPage from './pages/ProductsPage'
+import ProductPage from './pages/ProductPage'
+import { LoginPage, RegisterPage } from './pages/AuthPages'
+import CartPage from './pages/CartPage'
+import CheckoutPage from './pages/CheckoutPage'
+import { OrderPage, OrdersPage } from './pages/OrdersPage'
+import AdminDashboard from './pages/AdminPages'
+import NotFound from './pages/NotFound'
+import './styles.css'
+function App(){return <StoreProvider><BrowserRouter><Routes><Route element={<Layout/>}><Route index element={<Home/>}/><Route path="products" element={<ProductsPage/>}/><Route path="products/:id" element={<ProductPage/>}/><Route path="login" element={<LoginPage/>}/><Route path="register" element={<RegisterPage/>}/><Route path="cart" element={<CartPage/>}/><Route path="checkout" element={<RouteGuard><CheckoutPage/></RouteGuard>}/><Route path="orders" element={<RouteGuard><OrdersPage/></RouteGuard>}/><Route path="orders/:id" element={<RouteGuard><OrderPage/></RouteGuard>}/><Route path="admin/*" element={<RouteGuard admin><AdminDashboard/></RouteGuard>}/><Route path="*" element={<NotFound/>}/></Route></Routes></BrowserRouter></StoreProvider>}
+ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>)
